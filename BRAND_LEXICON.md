@@ -119,3 +119,5 @@ Dark, terminal-native, minimal. One accent per reagent, used for that reagent ev
 | Amber | `#F5B544` | Tools |
 
 Accents carry meaning, so never use them for decoration or for status. Status (success, failure, warning) uses text and symbols first, so it reads without color and in `NO_COLOR` terminals.
+
+The mark is a K drawn in three strokes: the stem in violet (model), the upper arm in cyan (sandbox), the lower arm in amber (tools). The wordmark is lowercase `kael` in Space Grotesk SemiBold; code and commands are set in JetBrains Mono. Files, sizes and usage are in [brand/](brand/README.md).

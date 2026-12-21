@@ -1,0 +1,15 @@
+{
+  "name": "@kael/brand",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node generate.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/space-grotesk": "5.3.1",
+    "@resvg/resvg-js": "2.6.2",
+    "opentype.js": "2.0.2"
+  }
+}

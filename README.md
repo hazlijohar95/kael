@@ -1,4 +1,4 @@
-# Kael
+<h1><img src="brand/assets/banner.svg" alt="Kael: any model, any sandbox, any tools." width="100%"></h1>
 
 Run a coding agent with any model, in any sandbox, with any tools.
 

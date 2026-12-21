@@ -1,5 +1,6 @@
 packages:
   - packages/*
+  - brand
 
 catalog:
   "@effect/vitest": ^4.2.1
