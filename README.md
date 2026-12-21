@@ -77,3 +77,7 @@ pnpm --filter @kael/cli build && node packages/cli/bin/kael.js --help
 | `packages/cli` | The `kael` command: config, models, sandboxes, MCP tools, invocation records and the repository round trip |
 
 Product vocabulary is fixed in [BRAND_LEXICON.md](BRAND_LEXICON.md).
+
+## License
+
+[Apache-2.0](LICENSE). Kael includes software derived from Autopr under the MIT License; see [NOTICE](NOTICE).
