@@ -1,16 +1,16 @@
 {
-  "name": "Kael",
+  "name": "kael.computer",
   "short_name": "Kael",
-  "description": "Run a coding agent with any model, in any sandbox, with any tools.",
+  "description": "Run coding agents with any model, any sandbox, any tools.",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/hooded/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/hooded/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
