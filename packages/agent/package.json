@@ -1,0 +1,22 @@
+{
+  "name": "@kael/agent",
+  "version": "0.1.0",
+  "description": "Kael's agent loop and sandbox tools: any AI SDK model, any sandbox-sdk provider.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/test/index.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@opencoredev/sandbox-sdk": "catalog:",
+    "ai": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:"
+  }
+}

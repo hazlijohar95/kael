@@ -1,0 +1,33 @@
+{
+  "name": "@kael/cli",
+  "version": "0.1.0",
+  "description": "kael: run AI agents with any model, any sandbox and any tools.",
+  "type": "module",
+  "bin": {
+    "kael": "./bin/kael.js"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check-types": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.126",
+    "@ai-sdk/mcp": "^2.0.120",
+    "@ai-sdk/openai": "^4.0.142",
+    "@ai-sdk/openai-compatible": "^3.0.110",
+    "@kael/agent": "workspace:*",
+    "@opencoredev/sandbox-sdk": "catalog:",
+    "ai": "catalog:",
+    "effect": "catalog:",
+    "smol-toml": "^1.9.1"
+  },
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "kael",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "pnpm -r check-types",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.12.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "packageManager": "pnpm@10.33.2"
+}

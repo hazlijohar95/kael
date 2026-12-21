@@ -1,0 +1,15 @@
+export { buildConversation, replayChunks, resumableParts, type Conversation, type TurnRequest } from "./harness/conversation";
+export { contextLimit } from "./harness/compaction";
+export type { HarnessModel, LoopUsage, ProviderOptions, ReasoningLevel } from "./harness/model";
+export { startAgentLoop, type AgentTurn, type LoopEnd, type LoopError } from "./harness/loop";
+export { ModelError } from "./harness/model-error";
+export { harnessSystemPrompt, type ModelFamily } from "./harness/system-prompt";
+export { machineTools } from "./harness/tools";
+export { agentTool, modelTools, type AgentTool, type ToolCallContext } from "./tool";
+export { loadProjectInstructions, type ProjectInstruction } from "./project-instructions";
+export { discoverSkills } from "./skills";
+export { runWorkspaceSetup, WORKSPACE_SETUP_PATH, type WorkspaceSetup } from "./workspace-setup";
+export { sandboxSession, type SandboxHandle, type SandboxSession, type SdkSandboxHandle } from "./sandbox/handle";
+export { SandboxError } from "./sandbox/errors";
+export { bashProvider, sdkCall } from "./sandbox/sdk-attach";
+export { shellQuote } from "./sandbox/shell";
