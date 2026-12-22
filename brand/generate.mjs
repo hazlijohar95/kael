@@ -78,49 +78,6 @@ function png(name, source, outWidth) {
 write("mark.svg", svg(64, 64, markGroup("large"), "Kael"));
 write("mark-mono.svg", svg(64, 64, markGroup("large", ["currentColor", "currentColor", "currentColor"]), "Kael"));
 
-// Icons: rounded tile for favicons, full bleed for app icons (safe for maskable crops)
-const tile = (variant) => svg(64, 64, `<rect width="64" height="64" rx="14" fill="${C.obsidian}"/>${markGroup(variant)}`, "Kael");
-const fullBleed = svg(512, 512, `<rect width="512" height="512" fill="${C.obsidian}"/>${placed(96, 96, 320, "large")}`, "Kael");
-write("favicon.svg", tile("medium"));
-const ico = [16, 32, 48].map((size) => png(`favicon-${size}.png`, tile(size === 16 ? "small" : "medium"), size));
-png("apple-touch-icon.png", fullBleed, 180);
-png("icon-192.png", fullBleed, 192);
-png("icon-512.png", fullBleed, 512);
-
-// favicon.ico holding the 16, 32 and 48 px PNGs
-{
-  const sizes = [16, 32, 48];
-  const header = Buffer.alloc(6 + 16 * sizes.length);
-  header.writeUInt16LE(0, 0);
-  header.writeUInt16LE(1, 2);
-  header.writeUInt16LE(sizes.length, 4);
-  let offset = header.length;
-  sizes.forEach((size, i) => {
-    const entry = 6 + 16 * i;
-    header.writeUInt8(size, entry);
-    header.writeUInt8(size, entry + 1);
-    header.writeUInt16LE(1, entry + 4);
-    header.writeUInt16LE(32, entry + 6);
-    header.writeUInt32LE(ico[i].length, entry + 8);
-    header.writeUInt32LE(offset, entry + 12);
-    offset += ico[i].length;
-  });
-  writeFileSync(join(OUT, "favicon.ico"), Buffer.concat([header, ...ico]));
-}
-
-write("site.webmanifest", `${JSON.stringify({
-  name: "Kael",
-  short_name: "Kael",
-  description: "Run a coding agent with any model, in any sandbox, with any tools.",
-  icons: [
-    { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
-    { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },
-  ],
-  theme_color: C.obsidian,
-  background_color: C.obsidian,
-  display: "standalone",
-}, null, 2)}\n`);
-
 // Wordmark lockup (mark + "kael"), transparent, for dark and light grounds
 function lockup(wordColor) {
   const size = 96;
@@ -157,7 +114,7 @@ function terminal(x, y, size, command, argument) {
   return `<rect x="${x}" y="${y}" width="${Math.round(total + padX * 2)}" height="${h}" rx="12" fill="${C.basalt}"/>${pieces.join("")}`;
 }
 
-// Open Graph 1200x630 and GitHub social preview 1280x640
+// GitHub social preview 1280x640. Website icons and link previews come from computer/.
 function card(w, h) {
   const left = 80;
   const body = [
@@ -174,9 +131,6 @@ function card(w, h) {
   if (left + taglineWidth(grotesk500, 54, -0.02) > w - left) throw new Error(`tagline overflows ${w}`);
   return svg(w, h, body.join(""), "Kael: any model, any sandbox, any tools.");
 }
-const og = card(1200, 630);
-write("og.svg", og);
-png("og.png", og, 1200);
 const social = card(1280, 640);
 write("social-preview.svg", social);
 png("social-preview.png", social, 1280);

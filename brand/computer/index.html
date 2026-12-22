@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kael.computer · Brand assets</title>
+<link rel="icon" href="white-hair/favicon.svg" media="(prefers-color-scheme: light)">
+<link rel="icon" href="hooded/favicon.svg" media="(prefers-color-scheme: dark)">
+<style>
+  *{box-sizing:border-box}
+  :root{--page:#101016;--text:#e8e6ef;--card:#191920;--line:#31313c;--stage:#0b0b0f;--nav:#15151c;--navline:#363443;--on:#312e40;--onText:#fff;--muted:#b6b3c3;--small:#b1adbd;--link:#d3c5ff;--inline:#cfccda}
+  :root[data-theme=light]{--page:#f6f5fa;--text:#0b0b0f;--card:#ffffff;--line:#dedbe8;--stage:#f6f5fa;--nav:#ffffff;--navline:#dedbe8;--on:#ebe8f5;--onText:#0b0b0f;--muted:#5f5b6e;--small:#5f5b6e;--link:#6d4fd8;--inline:#3b3848}
+  body{margin:0 auto;padding:36px 24px 48px;max-width:1140px;color:var(--text);background:var(--page);font:15px system-ui,sans-serif}
+  header,footer,section,nav,figure{display:flex;align-items:center}
+  header,footer{justify-content:space-between;gap:20px;flex-wrap:wrap}
+  header{margin-bottom:30px}
+  header img{width:235px;display:block}
+  nav{border:1px solid var(--navline);border-radius:12px;background:var(--nav);padding:4px}
+  button{display:flex;gap:10px;align-items:center;border:0;padding:9px 14px;background:none;color:var(--muted);font:inherit;cursor:pointer;border-radius:8px}
+  button[aria-pressed=true]{background:var(--on);color:var(--onText)}
+  button img{width:24px;image-rendering:pixelated}
+  main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  section{flex-direction:column;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  figure{margin:0;min-height:174px;justify-content:center;flex:1;background:var(--stage);gap:20px}
+  figure.full{background:#0b0b0f}
+  section.wide{grid-column:span 2}
+  figure.full{min-height:0}
+  .full img{width:100%}
+  .pixel img{image-rendering:pixelated}
+  .inline{font:15px ui-monospace,monospace;color:var(--inline);flex-direction:column;gap:14px}
+  footer{padding:16px;gap:8px}
+  strong{font-size:15px;font-weight:550}
+  small{font:12px ui-monospace,monospace;color:var(--small)}
+  a{color:var(--link);text-decoration:none;padding:6px 0}
+  a+a{margin-left:10px}
+  a:hover{text-decoration:underline}
+  @media(max-width:950px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){body{padding:20px 14px}header{justify-content:center}main{grid-template-columns:1fr}section.wide{grid-column:auto}button{padding:8px}}
+</style>
+<header>
+  <img id="wordmark" src="wordmark-on-dark.svg" alt="kael.computer">
+  <nav aria-label="Theme">
+    <button data-theme="system" aria-pressed="true">System</button>
+    <button data-theme="dark" aria-pressed="false"><img src="hooded/favicon.svg" alt="">Dark · hooded</button>
+    <button data-theme="light" aria-pressed="false"><img src="white-hair/favicon.svg" alt="">Light · white hair</button>
+  </nav>
+</header>
+<main>
+<section>
+  <figure class="pixel"><img width="128" data-file="mascot.svg" alt="Kael typing at a laptop"></figure>
+  <footer><strong>Mascot</strong><small><a data-file="mascot.svg">SVG</a><a data-file="mascot.png">PNG</a></small></footer>
+</section>
+<section>
+  <figure class="pixel"><picture><source media="(prefers-reduced-motion: reduce)" data-file="mascot.svg"><img width="96" data-file="loading.svg" alt="Loading"></picture></figure>
+  <footer><strong>Loading</strong><small><a data-file="loading.svg">SVG</a><a data-file="loading.gif">GIF</a></small></footer>
+</section>
+<section>
+  <figure class="inline pixel"><picture><source media="(prefers-reduced-motion: reduce)" srcset="cubes.svg"><img width="72" src="loading-small.svg" alt=""></picture>Starting agent…</figure>
+  <footer><strong>Compact loader</strong><small><a href="loading-small.svg">SVG</a><a href="loading-small.gif">GIF</a></small></footer>
+</section>
+<section>
+  <figure class="pixel"><img width="16" data-file="favicon-16.png" alt="16 pixels"><img width="32" data-file="favicon-32.png" alt="32 pixels"><img width="48" data-file="favicon-48.png" alt="48 pixels"></figure>
+  <footer><strong>Favicon</strong><small><a data-file="favicon.svg">SVG</a><a data-file="favicon.ico">ICO</a></small></footer>
+</section>
+<section class="wide">
+  <figure class="full"><img data-file="og.png" alt="Kael Open Graph image"></figure>
+  <footer><strong>Open Graph</strong><small><a data-file="og.png">1200 × 630 PNG</a></small></footer>
+</section>
+<section class="wide">
+  <figure class="full"><img data-file="social.png" alt="Stacked Kael logo and tagline"></figure>
+  <footer><strong>Social preview</strong><small><a data-file="social.png">1200 × 630 PNG</a></small></footer>
+</section>
+</main>
+<script>
+  // Dark mode shows the hooded caster, light mode the white-haired one.
+  // Link previews are not theme-aware, so Open Graph and social always use hooded.
+  const DESIGN = { dark: "hooded", light: "white-hair" };
+  const PREVIEW_ONLY = new Set(["og.png", "social.png"]);
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  let choice = "system";
+  function apply() {
+    const theme = choice === "system" ? (media.matches ? "dark" : "light") : choice;
+    document.documentElement.dataset.theme = theme;
+    document.getElementById("wordmark").src = `wordmark-on-${theme}.svg`;
+    for (const button of document.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.theme === choice));
+    }
+    for (const node of document.querySelectorAll("[data-file]")) {
+      const design = PREVIEW_ONLY.has(node.dataset.file) ? "hooded" : DESIGN[theme];
+      node[node.tagName === "SOURCE" ? "srcset" : node.tagName === "IMG" ? "src" : "href"] = design + "/" + node.dataset.file;
+    }
+  }
+  for (const button of document.querySelectorAll("button")) {
+    button.onclick = () => { choice = button.dataset.theme; apply(); };
+  }
+  media.addEventListener("change", apply);
+  apply();
+</script>
+</html>

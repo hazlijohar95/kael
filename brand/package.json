@@ -4,7 +4,8 @@
   "type": "module",
   "license": "Apache-2.0",
   "scripts": {
-    "build": "node generate.mjs"
+    "build": "node generate.mjs && node computer/build.mjs",
+    "build:gif": "node generate.mjs && node computer/build.mjs --gif"
   },
   "devDependencies": {
     "@fontsource/jetbrains-mono": "5.3.1",
